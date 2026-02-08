@@ -1,0 +1,53 @@
+Sub Luan()
+
+    Dim a As Variant
+    Dim b As Integer
+    Dim i As Long
+    Dim e As Long
+    Dim rng As Range
+    Dim g As Double
+
+    b = 0
+    i = 2
+    
+
+    Do While True
+
+        a = Plan1.Cells(i, 1).Value
+
+        ' Conta células vazias consecutivas
+        If IsEmpty(a) Then
+            b = b + 1
+        Else
+            b = 0
+        End If
+
+        ' Encerra após 2 vazias seguidas
+        If b = 2 Then
+            MsgBox "código finalizado"
+            Exit Sub
+        End If
+
+        
+        If i = 2 Then
+            Plan1.Cells(i, 2).Value = 0
+            Plan1.Cells(i, 3).Value = 0
+        Else
+        e = i - 1
+            Set rng = Plan1.Range("A2:A" & e)
+            g = Application.WorksheetFunction.Min(rng)
+            Plan1.Cells(i, 2) = g
+        h = i + 1
+            ultimalinha = Plan1.Cells(Plan1.Rows.Count, "A").End(xlUp).Row
+            j = "A" & h & ":A" & ultimalinha
+            Set rng_2 = Plan1.Range(j)
+            h = Application.WorksheetFunction.Max(rng_2)
+            Plan1.Cells(i, 3) = h
+        
+        End If
+
+        i = i + 1
+
+    Loop
+
+End Sub
